@@ -1,0 +1,67 @@
+#include <iostream>
+using namespace std;
+
+class Question {
+public:
+    string text;
+    string option1, option2, option3;
+    int correctAnswer;
+
+    // Function to ask question
+    void ask() {
+        cout << "\n" << text << endl;
+        cout << "1. " << option1 << endl;
+        cout << "2. " << option2 << endl;
+        cout << "3. " << option3 << endl;
+    }
+};
+
+int main() {
+    int score = 0;
+    int answer;
+
+    // Question 1
+    Question q1;
+    q1.text = "What is 2 + 2? (Chose a number) ";
+    q1.option1 = "3";
+    q1.option2 = "4";
+    q1.option3 = "5";
+    q1.correctAnswer = 2;
+
+    // Question 2
+    Question q2;
+    q2.text = "What is the capital of Egypt? (Chose a number) ";
+    q2.option1 = "Cairo";
+    q2.option2 = "Paris";
+    q2.option3 = "Rome";
+    q2.correctAnswer = 1;
+
+    // Ask Question 1
+    q1.ask();
+    cout << "Your answer: ";
+    cin >> answer;
+
+    if (answer == q1.correctAnswer) {
+        cout << "Correct \n";
+        score++;
+    } else {
+        cout << "Wrong \n";
+    }
+
+    // Ask Question 2
+    q2.ask();
+    cout << "Your answer: ";
+    cin >> answer;
+
+    if (answer == q2.correctAnswer) {
+        cout << "Correct \n";
+        score++;
+    } else {
+        cout << "Wrong  \n";
+    }
+
+    // Final score
+    cout << "\nYour score = " << score << "/2" << endl;
+
+    return 0;
+}
